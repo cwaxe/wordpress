@@ -7,7 +7,8 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 
 - Erste Version: PDF-Viewer auf Basis von PDF.js mit Block „PDF-Viewer“ und Shortcode `[pdf_viewer]`.
 - Seitennavigation, Zoom, Vollbild, Seitenleiste mit Miniaturansichten, Suche mit Trefferhervorhebung, markierbarer Text und anklickbare Links.
-- Hell, Dunkel oder automatisch; Akzentfarbe, Höhe und Funktionen unter *Einstellungen → PDF-Viewer* und je Viewer einstellbar.
+- Übernimmt die Akzentfarbe des Themes (WX Easy Template, LSV Flugplatz, Farbpalette von Block-Themes); eine eigene Farbe lässt sich je Viewer oder unter *Einstellungen → PDF-Viewer* festlegen.
+- Hell, Dunkel oder automatisch; Höhe und Funktionen einstellbar.
 - PDF.js wird mitgeliefert, keine externen Server (DSGVO-freundlich).
 - Automatische Updates aus den Releases auf GitHub.
 

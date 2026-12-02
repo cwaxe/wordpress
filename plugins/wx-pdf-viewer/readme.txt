@@ -11,7 +11,7 @@ Ein schöner, schneller PDF-Viewer auf Basis von PDF.js – per Gutenberg-Block 
 == Beschreibung ==
 
 * Modernes, aufgeräumtes Design mit Hell-/Dunkel-Modus (oder automatisch nach System)
-* Frei wählbare Akzentfarbe und Höhe
+* Übernimmt die Akzentfarbe des Themes, auf Wunsch eigene Farbe; Höhe frei wählbar
 * Seitennavigation, Zoom (Automatisch, Seitenbreite, Ganze Seite, 25–500 %), Strg + Mausrad
 * Seitenleiste mit Miniaturansichten
 * Volltextsuche mit Trefferhervorhebung (Enter = nächster, Umschalt + Enter = vorheriger Treffer)
@@ -43,7 +43,7 @@ Attribute (alle optional außer url bzw. id):
 * id         – ID einer PDF aus der Mediathek
 * height     – z. B. 80vh, 700px
 * theme      – auto | light | dark
-* accent     – Farbe, z. B. #e11d48
+* accent     – eigene Farbe, z. B. #e11d48 (ohne Angabe: Akzentfarbe des Themes)
 * zoom       – auto | page-width | page-fit | 25–400
 * page       – Startseite
 * title      – Titel über der Werkzeugleiste
