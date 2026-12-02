@@ -1,0 +1,509 @@
+/* =========================================================
+   WX PDF Viewer
+   ========================================================= */
+
+.wxpdf {
+	--wxpdf-accent: #2563eb;
+	--wxpdf-height: 80vh;
+	--wxpdf-radius: 14px;
+
+	--wxpdf-bg: #eef1f5;
+	--wxpdf-surface: rgba(255, 255, 255, .86);
+	--wxpdf-surface-solid: #ffffff;
+	--wxpdf-border: rgba(15, 23, 42, .09);
+	--wxpdf-text: #0f172a;
+	--wxpdf-muted: #64748b;
+	--wxpdf-hover: rgba(15, 23, 42, .06);
+	--wxpdf-input: rgba(15, 23, 42, .05);
+	--wxpdf-page-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 8px 28px rgba(15, 23, 42, .10);
+	--wxpdf-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 40px rgba(15, 23, 42, .10);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: var(--wxpdf-height);
+	min-height: 320px;
+	margin: 1.5em 0;
+	overflow: hidden;
+	border: 1px solid var(--wxpdf-border);
+	border-radius: var(--wxpdf-radius);
+	background: var(--wxpdf-bg);
+	box-shadow: var(--wxpdf-shadow);
+	color: var(--wxpdf-text);
+	font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	container-type: inline-size;
+	box-sizing: border-box;
+	-webkit-font-smoothing: antialiased;
+}
+.wxpdf *, .wxpdf *::before, .wxpdf *::after { box-sizing: border-box; }
+
+.wxpdf[data-theme="dark"] {
+	--wxpdf-bg: #0b0f17;
+	--wxpdf-surface: rgba(22, 27, 38, .86);
+	--wxpdf-surface-solid: #161b26;
+	--wxpdf-border: rgba(255, 255, 255, .08);
+	--wxpdf-text: #e5e7eb;
+	--wxpdf-muted: #94a3b8;
+	--wxpdf-hover: rgba(255, 255, 255, .07);
+	--wxpdf-input: rgba(255, 255, 255, .06);
+	--wxpdf-page-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .45);
+	--wxpdf-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+@media (prefers-color-scheme: dark) {
+	.wxpdf[data-theme="auto"] {
+		--wxpdf-bg: #0b0f17;
+		--wxpdf-surface: rgba(22, 27, 38, .86);
+		--wxpdf-surface-solid: #161b26;
+		--wxpdf-border: rgba(255, 255, 255, .08);
+		--wxpdf-text: #e5e7eb;
+		--wxpdf-muted: #94a3b8;
+		--wxpdf-hover: rgba(255, 255, 255, .07);
+		--wxpdf-input: rgba(255, 255, 255, .06);
+		--wxpdf-page-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .45);
+		--wxpdf-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+	}
+}
+
+/* Block-Ausrichtung */
+.wxpdf-block > .wxpdf { margin: 0; }
+.alignfull > .wxpdf { border-radius: 0; border-left: 0; border-right: 0; }
+
+/* ---------- Titel ---------- */
+.wxpdf-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px 0;
+	background: var(--wxpdf-surface-solid);
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--wxpdf-text);
+}
+.wxpdf-title .wxpdf-icon { color: var(--wxpdf-accent); flex: none; }
+.wxpdf-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Toolbar ---------- */
+.wxpdf-toolbar {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 10px;
+	background: var(--wxpdf-surface);
+	border-bottom: 1px solid var(--wxpdf-border);
+	-webkit-backdrop-filter: saturate(1.6) blur(14px);
+	backdrop-filter: saturate(1.6) blur(14px);
+	flex: none;
+}
+.wxpdf-title + .wxpdf-toolbar { background: var(--wxpdf-surface-solid); }
+
+.wxpdf-group {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+}
+.wxpdf-group-end { justify-content: flex-end; gap: 4px; }
+
+.wxpdf-sep {
+	width: 1px;
+	height: 20px;
+	margin: 0 6px;
+	background: var(--wxpdf-border);
+}
+
+.wxpdf .wxpdf-btn {
+	all: unset;
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	color: var(--wxpdf-text);
+	cursor: pointer;
+	transition: background-color .15s, color .15s, transform .1s;
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+.wxpdf .wxpdf-btn:hover { background: var(--wxpdf-hover); color: var(--wxpdf-accent); }
+.wxpdf .wxpdf-btn:active { transform: scale(.94); }
+.wxpdf .wxpdf-btn:focus-visible { outline: 2px solid var(--wxpdf-accent); outline-offset: 1px; }
+.wxpdf .wxpdf-btn[disabled] { opacity: .35; pointer-events: none; }
+.wxpdf .wxpdf-btn[aria-pressed="true"] {
+	background: color-mix(in srgb, var(--wxpdf-accent) 14%, transparent);
+	color: var(--wxpdf-accent);
+}
+.wxpdf-icon { display: block; }
+
+/* Seitennavigation */
+.wxpdf-pagenav {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 4px;
+	color: var(--wxpdf-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.wxpdf .wxpdf-page-input,
+.wxpdf .wxpdf-zoom-select,
+.wxpdf .wxpdf-search-input {
+	all: unset;
+	box-sizing: border-box;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--wxpdf-input);
+	color: var(--wxpdf-text);
+	font: inherit;
+	border: 1px solid transparent;
+	transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.wxpdf .wxpdf-page-input {
+	width: 46px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.wxpdf .wxpdf-page-input:focus,
+.wxpdf .wxpdf-zoom-select:focus-visible,
+.wxpdf .wxpdf-search-input:focus {
+	border-color: var(--wxpdf-accent);
+	background: var(--wxpdf-surface-solid);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wxpdf-accent) 20%, transparent);
+}
+
+/* Zoom */
+.wxpdf .wxpdf-zoom-select {
+	padding: 0 28px 0 10px;
+	line-height: 30px;
+	min-width: 118px;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	background-size: 14px;
+}
+.wxpdf .wxpdf-zoom-select option { color: #0f172a; background: #fff; }
+
+/* Suche */
+.wxpdf-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.wxpdf-search > .wxpdf-icon {
+	position: absolute;
+	left: 9px;
+	color: var(--wxpdf-muted);
+	pointer-events: none;
+	width: 16px;
+	height: 16px;
+}
+.wxpdf .wxpdf-search-input {
+	width: 170px;
+	padding: 0 64px 0 32px;
+	transition: width .2s, border-color .15s, background-color .15s, box-shadow .15s;
+}
+.wxpdf .wxpdf-search-input:focus { width: 220px; }
+.wxpdf .wxpdf-search-input::-webkit-search-cancel-button { display: none; }
+.wxpdf-search-status {
+	position: absolute;
+	right: 10px;
+	font-size: 12px;
+	color: var(--wxpdf-muted);
+	pointer-events: none;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Fortschritt */
+.wxpdf-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	overflow: hidden;
+	opacity: 0;
+	transition: opacity .3s;
+}
+.wxpdf.is-loading .wxpdf-progress { opacity: 1; }
+.wxpdf-progress span {
+	display: block;
+	height: 100%;
+	width: var(--wxpdf-progress, 0%);
+	background: var(--wxpdf-accent);
+	transition: width .2s;
+}
+.wxpdf-progress.is-indeterminate span {
+	width: 35%;
+	animation: wxpdf-indeterminate 1.1s ease-in-out infinite;
+}
+@keyframes wxpdf-indeterminate {
+	0% { transform: translateX(-100%); }
+	100% { transform: translateX(300%); }
+}
+
+/* ---------- Body ---------- */
+.wxpdf-body {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.wxpdf-viewport {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	overflow: auto;
+	outline: none;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--wxpdf-muted) 50%, transparent) transparent;
+}
+.wxpdf-viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--wxpdf-accent); }
+
+.wxpdf-pages {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 18px;
+	width: max-content;
+	min-width: 100%;
+	padding: 22px;
+}
+
+.wxpdf-page {
+	position: relative;
+	flex: none;
+	background: #fff;
+	border-radius: 3px;
+	box-shadow: var(--wxpdf-page-shadow);
+	overflow: hidden;
+	--scale-round-x: 1px;
+	--scale-round-y: 1px;
+}
+.wxpdf-page::before {
+	/* Platzhalter-Schimmer bis die Seite gerendert ist */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(100deg, transparent 30%, rgba(148, 163, 184, .14) 50%, transparent 70%) #fff;
+	background-size: 200% 100%;
+	animation: wxpdf-shimmer 1.4s linear infinite;
+}
+.wxpdf-page.is-rendered::before { display: none; }
+@keyframes wxpdf-shimmer {
+	0% { background-position: 150% 0; }
+	100% { background-position: -50% 0; }
+}
+.wxpdf-page canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* Status / Fehler */
+.wxpdf-status {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 24px;
+	text-align: center;
+	color: var(--wxpdf-muted);
+	pointer-events: none;
+}
+.wxpdf.is-ready .wxpdf-status { display: none; }
+.wxpdf-spinner {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 3px solid color-mix(in srgb, var(--wxpdf-accent) 20%, transparent);
+	border-top-color: var(--wxpdf-accent);
+	animation: wxpdf-spin .8s linear infinite;
+}
+.wxpdf.is-error .wxpdf-spinner { display: none; }
+.wxpdf.is-error .wxpdf-status { pointer-events: auto; color: var(--wxpdf-text); }
+.wxpdf.is-error .wxpdf-status a { color: var(--wxpdf-accent); }
+@keyframes wxpdf-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Text-Layer (PDF.js) ---------- */
+.wxpdf .textLayer {
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+	opacity: 1;
+	line-height: 1;
+	text-align: initial;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	forced-color-adjust: none;
+	transform-origin: 0 0;
+	z-index: 1;
+	--min-font-size: 1;
+	--text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+	--min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.wxpdf .textLayer :is(span, br) {
+	color: transparent;
+	position: absolute;
+	white-space: pre;
+	cursor: text;
+	transform-origin: 0% 0%;
+}
+.wxpdf .textLayer > :not(.markedContent),
+.wxpdf .textLayer .markedContent span:not(.markedContent) {
+	z-index: 1;
+	--font-height: 0;
+	font-size: calc(var(--text-scale-factor) * var(--font-height));
+	--scale-x: 1;
+	--rotate: 0deg;
+	transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.wxpdf .textLayer .markedContent { display: contents; }
+.wxpdf .textLayer span[role="img"] { user-select: none; cursor: default; }
+.wxpdf .textLayer ::selection { background: color-mix(in srgb, var(--wxpdf-accent) 30%, transparent); }
+.wxpdf .textLayer br::selection { background: transparent; }
+.wxpdf .textLayer .endOfContent {
+	display: block;
+	position: absolute;
+	inset: 100% 0 0;
+	z-index: 0;
+	cursor: default;
+	user-select: none;
+}
+.wxpdf .textLayer.selecting .endOfContent { top: 0; }
+.wxpdf.no-textselect .textLayer { user-select: none; pointer-events: none; }
+
+/* Suchtreffer */
+.wxpdf .textLayer mark.wxpdf-hit {
+	position: static;
+	padding: 0;
+	margin: 0;
+	color: transparent;
+	background: rgba(250, 204, 21, .5);
+	border-radius: 2px;
+}
+.wxpdf .textLayer mark.wxpdf-hit.is-current {
+	background: color-mix(in srgb, var(--wxpdf-accent) 50%, transparent);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--wxpdf-accent) 65%, transparent);
+}
+
+/* Links im PDF */
+.wxpdf-links { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.wxpdf-links a {
+	position: absolute;
+	pointer-events: auto;
+	border-radius: 2px;
+	transition: background-color .15s;
+}
+.wxpdf-links a:hover { background: color-mix(in srgb, var(--wxpdf-accent) 16%, transparent); }
+
+/* ---------- Seitenleiste ---------- */
+.wxpdf-sidebar {
+	flex: none;
+	width: 0;
+	overflow: hidden;
+	background: var(--wxpdf-surface-solid);
+	border-right: 1px solid transparent;
+	transition: width .25s ease, border-color .25s;
+}
+.wxpdf.sidebar-open .wxpdf-sidebar {
+	width: 172px;
+	border-right-color: var(--wxpdf-border);
+}
+.wxpdf-thumbs {
+	width: 172px;
+	height: 100%;
+	overflow-y: auto;
+	padding: 14px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	scrollbar-width: thin;
+}
+.wxpdf .wxpdf-thumb {
+	all: unset;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	color: var(--wxpdf-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.wxpdf-thumb-frame {
+	position: relative;
+	width: 112px;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .18);
+	outline: 2px solid transparent;
+	outline-offset: 3px;
+	transition: outline-color .15s, transform .15s;
+	overflow: hidden;
+}
+.wxpdf-thumb-frame canvas { display: block; width: 100%; height: auto; }
+.wxpdf .wxpdf-thumb:hover .wxpdf-thumb-frame { transform: translateY(-2px); }
+.wxpdf .wxpdf-thumb.is-active { color: var(--wxpdf-accent); font-weight: 600; }
+.wxpdf .wxpdf-thumb.is-active .wxpdf-thumb-frame { outline-color: var(--wxpdf-accent); }
+.wxpdf .wxpdf-thumb:focus-visible .wxpdf-thumb-frame { outline-color: var(--wxpdf-accent); }
+
+/* ---------- Vollbild ---------- */
+.wxpdf:fullscreen { height: 100vh; width: 100vw; margin: 0; border-radius: 0; border: 0; }
+.wxpdf:-webkit-full-screen { height: 100vh; width: 100vw; margin: 0; border-radius: 0; border: 0; }
+.wxpdf.is-max {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	height: 100vh;
+	height: 100dvh;
+	margin: 0;
+	border-radius: 0;
+	border: 0;
+}
+html.wxpdf-lock, html.wxpdf-lock body { overflow: hidden !important; }
+
+.wxpdf-notice { padding: 12px 16px; border-left: 4px solid #d63638; background: #fcf0f1; }
+.wxpdf-noscript { padding: 16px; }
+
+/* ---------- Responsiv ---------- */
+@container (max-width: 760px) {
+	.wxpdf .wxpdf-search-input { width: 130px; }
+	.wxpdf .wxpdf-search-input:focus { width: 160px; }
+	.wxpdf .wxpdf-zoom-select { min-width: 0; width: 92px; }
+}
+@container (max-width: 600px) {
+	.wxpdf-toolbar { flex-wrap: wrap; row-gap: 6px; }
+	.wxpdf-group-zoom .wxpdf-zoom-select { display: none; }
+	.wxpdf-group-end { flex-basis: 100%; }
+	.wxpdf-search { flex: 1; }
+	.wxpdf .wxpdf-search-input, .wxpdf .wxpdf-search-input:focus { width: 100%; }
+	.wxpdf-pages { padding: 12px; gap: 12px; }
+	.wxpdf.sidebar-open .wxpdf-sidebar {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 4;
+		box-shadow: 8px 0 30px rgba(0, 0, 0, .2);
+	}
+}
+@container (max-width: 420px) {
+	.wxpdf-sep { display: none; }
+	.wxpdf .wxpdf-btn { width: 32px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wxpdf *, .wxpdf *::before { animation: none !important; transition: none !important; }
+}

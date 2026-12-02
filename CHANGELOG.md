@@ -3,6 +3,14 @@
 Ein Abschnitt je Paket und Version, Überschrift `## <paket> <version>`.
 Der Abschnitt wird beim Release als Beschreibung übernommen.
 
+## wx-pdf-viewer 1.0.0
+
+- Erste Version: PDF-Viewer auf Basis von PDF.js mit Block „PDF-Viewer“ und Shortcode `[pdf_viewer]`.
+- Seitennavigation, Zoom, Vollbild, Seitenleiste mit Miniaturansichten, Suche mit Trefferhervorhebung, markierbarer Text und anklickbare Links.
+- Hell, Dunkel oder automatisch; Akzentfarbe, Höhe und Funktionen unter *Einstellungen → PDF-Viewer* und je Viewer einstellbar.
+- PDF.js wird mitgeliefert, keine externen Server (DSGVO-freundlich).
+- Automatische Updates aus den Releases auf GitHub.
+
 ## wx-schwerpunkt 1.1.4
 
 - Flugzeit-Kachel: Muss für den Schwerpunkt eine Restmenge im Tank bleiben, wird nur die Zeit bis zu dieser Restmenge angezeigt (z. B. „bei 19 l/h bis 8 l Rest, ohne Reserve“).
