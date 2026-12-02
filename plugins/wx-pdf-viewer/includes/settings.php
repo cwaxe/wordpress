@@ -11,7 +11,7 @@ function wxpdf_defaults() {
 	return array(
 		'height'     => '80vh',
 		'theme'      => 'auto',
-		'accent'     => '#2563eb',
+		'accent'     => '', // leer = Akzentfarbe des Themes
 		'zoom'       => 'auto',
 		'download'   => 1,
 		'open'       => 1,
@@ -72,7 +72,7 @@ function wxpdf_sanitize_settings( $input ) {
 	$out['theme']  = wxpdf_sanitize_theme( $input['theme'] ?? '', $d['theme'] );
 	$out['zoom']   = wxpdf_sanitize_zoom( $input['zoom'] ?? '', $d['zoom'] );
 	$accent        = sanitize_hex_color( $input['accent'] ?? '' );
-	$out['accent'] = $accent ? $accent : $d['accent'];
+	$out['accent'] = $accent ? $accent : ''; // leer = vom Theme
 
 	foreach ( array( 'download', 'open', 'search', 'thumbnails', 'sidebar', 'textselect', 'fullscreen' ) as $key ) {
 		$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
@@ -159,7 +159,9 @@ function wxpdf_settings_page() {
 				</tr>
 				<tr>
 					<th scope="row"><label for="wxpdf-accent"><?php esc_html_e( 'Akzentfarbe', 'wx-pdf-viewer' ); ?></label></th>
-					<td><input id="wxpdf-accent" type="text" class="wxpdf-color" name="<?php echo esc_attr( $name ); ?>[accent]" value="<?php echo esc_attr( $s['accent'] ); ?>" data-default-color="#2563eb"></td>
+					<td><input id="wxpdf-accent" type="text" class="wxpdf-color" name="<?php echo esc_attr( $name ); ?>[accent]" value="<?php echo esc_attr( $s['accent'] ); ?>" data-default-color="">
+						<p class="description"><?php esc_html_e( 'Leer lassen, um die Akzentfarbe des Themes zu übernehmen. Nur ausfüllen, wenn der Viewer eine eigene Farbe haben soll.', 'wx-pdf-viewer' ); ?></p>
+					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="wxpdf-zoom"><?php esc_html_e( 'Standard-Zoom', 'wx-pdf-viewer' ); ?></label></th>

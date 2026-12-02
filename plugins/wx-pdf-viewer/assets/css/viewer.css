@@ -3,7 +3,9 @@
    ========================================================= */
 
 .wxpdf {
-	--wxpdf-accent: #2563eb;
+	/* Akzentfarbe: eigene Wahl, sonst vom Theme (WX Easy Template: --accent,
+	   LSV Flugplatz: --akzent, Block-Themes: Farbpalette), sonst Blau. */
+	--wxpdf-accent: var(--wxpdf-accent-custom, var(--accent, var(--akzent, var(--wp--preset--color--accent, var(--wp--preset--color--primary, #2563eb)))));
 	--wxpdf-height: 80vh;
 	--wxpdf-radius: 14px;
 

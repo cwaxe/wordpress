@@ -2,7 +2,7 @@
 
 Zeigt PDFs direkt auf der Seite in einem schönen, schnellen Viewer auf Basis von PDF.js.
 
-- Hell, Dunkel oder automatisch nach System, Akzentfarbe und Höhe frei wählbar
+- Hell, Dunkel oder automatisch nach System; übernimmt die Akzentfarbe des Themes (WX Easy Template, LSV Flugplatz, Block-Themes), auf Wunsch eigene Farbe
 - Seitennavigation, Zoom (Automatisch, Seitenbreite, Ganze Seite, Prozent, Strg + Mausrad), Vollbild
 - Seitenleiste mit Miniaturansichten, Suche mit Trefferhervorhebung
 - Text markier- und kopierbar, Links im PDF anklickbar (auch Sprünge im Dokument)

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Shortcode-Attribute:
- * url, id, height, theme (auto|light|dark), accent (#hex), zoom (auto|page-width|page-fit|25–400),
+ * url, id, height, theme (auto|light|dark), accent (#hex, leer = vom Theme), zoom (auto|page-width|page-fit|25–400),
  * page, title, download, open, search, thumbnails, sidebar, textselect, fullscreen (yes|no)
  */
 function wxpdf_shortcode( $atts ) {
@@ -69,8 +69,8 @@ function wxpdf_render_viewer( array $args ) {
 	$height = wxpdf_sanitize_height( $pick( 'height' ), $s['height'] );
 	$theme  = wxpdf_sanitize_theme( $pick( 'theme' ), $s['theme'] );
 	$zoom   = wxpdf_sanitize_zoom( $pick( 'zoom' ), $s['zoom'] );
+	// Akzentfarbe nur setzen, wenn eine eigene gewählt ist – sonst greift die des Themes (siehe viewer.css).
 	$accent = sanitize_hex_color( (string) $pick( 'accent' ) );
-	$accent = $accent ? $accent : $s['accent'];
 	$page   = max( 1, absint( $args['page'] ?? 1 ) );
 	$title  = sanitize_text_field( $args['title'] ?? '' );
 
@@ -100,7 +100,7 @@ function wxpdf_render_viewer( array $args ) {
 		),
 	);
 
-	$style = sprintf( '--wxpdf-height:%s;--wxpdf-accent:%s;', $height, $accent );
+	$style = '--wxpdf-height:' . $height . ';' . ( $accent ? '--wxpdf-accent-custom:' . $accent . ';' : '' );
 
 	ob_start();
 	?>

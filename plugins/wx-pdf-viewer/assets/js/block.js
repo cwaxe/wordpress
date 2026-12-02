@@ -129,7 +129,9 @@
 						],
 						onChange: function ( v ) { set( { zoom: v || undefined } ); }
 					} ),
-					el( 'p', { style: { margin: '16px 0 8px' } }, __( 'Akzentfarbe', 'wx-pdf-viewer' ) ),
+					el( 'p', { style: { margin: '16px 0 4px' } }, __( 'Akzentfarbe', 'wx-pdf-viewer' ) ),
+					el( 'p', { className: 'components-base-control__help', style: { margin: '0 0 8px' } },
+						__( 'Leer = Farbe des Themes', 'wx-pdf-viewer' ) ),
 					el( c.ColorPalette, {
 						colors: [
 							{ name: 'Blau', color: '#2563eb' },
@@ -140,7 +142,8 @@
 							{ name: 'Grün', color: '#059669' },
 							{ name: 'Schiefer', color: '#334155' }
 						],
-						value: a.accent || D.accent,
+						value: a.accent || D.accent || undefined,
+						clearable: true,
 						onChange: function ( v ) { set( { accent: v || undefined } ); }
 					} )
 				),
@@ -186,7 +189,7 @@
 				el( 'div', blockProps,
 					el( 'div', {
 						className: 'wxpdf-editor-preview',
-						style: { minHeight: 'min(' + height + ', 420px)', '--wxpdf-accent': a.accent || D.accent }
+						style: { minHeight: 'min(' + height + ', 420px)', '--wxpdf-accent-custom': a.accent || D.accent || undefined }
 					},
 						el( 'div', { className: 'wxpdf-editor-icon' }, pdfIcon() ),
 						el( 'div', { className: 'wxpdf-editor-name' }, a.title || a.fileName || a.url ),
