@@ -19,6 +19,7 @@ Die fertigen ZIP-Dateien liegen unter [**Releases**](https://github.com/cwaxe/wo
 | [WX PDF Viewer](plugins/wx-pdf-viewer/) | Plugin | 1.0.0 | [wx-pdf-viewer-1.0.0.zip](https://github.com/cwaxe/wordpress/releases/download/wx-pdf-viewer-v1.0.0/wx-pdf-viewer-1.0.0.zip) |
 | [WX Popup](plugins/wx-popup/) | Plugin | 1.0.0 | [wx-popup-1.0.0.zip](https://github.com/cwaxe/wordpress/releases/download/wx-popup-v1.0.0/wx-popup-1.0.0.zip) |
 | [WX Schwerpunkt](plugins/wx-schwerpunkt/) | Plugin | 1.1.4 | [wx-schwerpunkt-1.1.4.zip](https://github.com/cwaxe/wordpress/releases/download/wx-schwerpunkt-v1.1.4/wx-schwerpunkt-1.1.4.zip) |
+| [WX Sicherheit](plugins/wx-sicherheit/) | Plugin | 1.1.0 | [wx-sicherheit-1.1.0.zip](https://github.com/cwaxe/wordpress/releases/download/wx-sicherheit-v1.1.0/wx-sicherheit-1.1.0.zip) |
 | [WX Webcam Archive](plugins/wx-webcam-archive/) | Plugin | 1.6.3 | [wx-webcam-archive-1.6.3.zip](https://github.com/cwaxe/wordpress/releases/download/wx-webcam-archive-v1.6.3/wx-webcam-archive-1.6.3.zip) |
 <!-- pakete:end -->
 

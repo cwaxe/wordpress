@@ -3,6 +3,14 @@
 Ein Abschnitt je Paket und Version, Überschrift `## <paket> <version>`.
 Der Abschnitt wird beim Release als Beschreibung übernommen.
 
+## wx-sicherheit 1.1.0
+
+- Erste Version: setzt Sicherheits-Header (HSTS, Clickjacking-Schutz, nosniff, Referrer-Policy, Permissions-Policy) für Website, Admin, Anmeldeseite und REST-API.
+- Sperrt `xmlrpc.php` komplett (HTTP 403), schaltet Pingbacks ab und entfernt `X-Pingback` und den RSD-Link.
+- Blendet die WordPress-Version aus (Generator-Tag und `?ver=` an Skripten und Styles).
+- Keine Einstellungen nötig; Header per Filter `wx_sicherheit_header` anpassbar.
+- Automatische Updates aus den Releases auf GitHub.
+
 ## wx-pdf-viewer 1.0.0
 
 - Erste Version: PDF-Viewer auf Basis von PDF.js mit Block „PDF-Viewer“ und Shortcode `[pdf_viewer]`.
