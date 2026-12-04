@@ -54,6 +54,11 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 - Datum der Wägung wird unter dem Rechner angezeigt, optionale Prüfung des nutzbaren Tankinhalts.
 - Automatische Updates aus den Releases auf GitHub.
 
+## lsv-flugplatz 1.2.8
+
+- Kacheln ohne hellblauen Streifen oben: feine Kante statt Streifen, die Bezeichnung steht klein in Versalien und hellblau über dem Wert. Gilt für den Stil „LSV Kachel“, die Wetterkacheln und die Vorschau im Block-Editor.
+- Neue Farbvariablen `--akzent-hell` (Bezeichnungen) und `--kante` (Rand der Kacheln).
+
 ## lsv-flugplatz 1.2.7
 
 - Brotkrumen über dem Seitentitel (z. B. „Startseite › Über den Verein › Die Vorstandschaft“). Der Pfad folgt dem Hauptmenü; Seiten außerhalb des Menüs nutzen die Seitenhierarchie, Beiträge die Beitragsseite. Nicht auf der Startseite.
@@ -98,6 +103,10 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 
 - Erste Version: Wartungsmodus mit Wartungsseite (HTTP 503), einstellbarer Berechtigung, optionalem Enddatum, Schnell-Umschalter in der Admin-Leiste sowie anpassbarer Überschrift, Nachricht und Farben.
 - Automatische Updates aus den Releases auf GitHub.
+
+## lsv-wetter 1.2.2
+
+- Wetterkacheln ohne hellblauen Streifen oben: feine Kante statt Streifen, die Bezeichnung (Wind, QNH …) steht klein in Versalien und hellblau. Übernimmt `--akzent-hell` und `--kante` aus dem Theme LSV Flugplatz.
 
 ## lsv-wetter 1.2.1
 
