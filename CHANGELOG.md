@@ -54,6 +54,11 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 - Datum der Wägung wird unter dem Rechner angezeigt, optionale Prüfung des nutzbaren Tankinhalts.
 - Automatische Updates aus den Releases auf GitHub.
 
+## lsv-flugplatz 1.2.7
+
+- Brotkrumen über dem Seitentitel (z. B. „Startseite › Über den Verein › Die Vorstandschaft“). Der Pfad folgt dem Hauptmenü; Seiten außerhalb des Menüs nutzen die Seitenhierarchie, Beiträge die Beitragsseite. Nicht auf der Startseite.
+- Menü: Ein Tipp auf die Beschriftung eines Menüpunkts mit Unterpunkten klappt das Untermenü auf, nicht nur der Pfeil. Hat der Menüpunkt ein eigenes Ziel, öffnet auf dem Handy der erste Tipp das Untermenü und der zweite die Seite.
+
 ## lsv-flugplatz 1.2.6
 
 - Der Schwerpunktrechner ist in das Plugin WX Schwerpunkt umgezogen. Vor diesem Update das Plugin installieren, sonst zeigt `[schwerpunkt]` nichts mehr an.
