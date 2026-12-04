@@ -69,5 +69,5 @@ body,
 .editor-styles-wrapper .wp-block-image.is-style-twentytwentyone-image-frame img { box-shadow: none; padding: 0; background: none; }
 .editor-styles-wrapper .wp-block-group.is-style-lsv-kachel.block-editor-block-list__layout > :first-child,
 .editor-styles-wrapper .wp-block-group.is-style-lsv-kachel > .block-editor-block-list__layout > :first-child {
-	font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a9c6e8;
+	font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; -webkit-hyphens: auto; hyphens: auto; color: #a9c6e8;
 }
