@@ -37,7 +37,7 @@ body,
 .editor-styles-wrapper .wp-block-group.is-style-lsv-kachel {
 	background: #2c4767;
 	border-radius: 4px;
-	border-top: 3px solid #8fb3dc;
+	border: 1px solid rgba(255, 255, 255, .10);
 	padding: 12px 14px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
 }
@@ -67,3 +67,7 @@ body,
 }
 .editor-styles-wrapper .wp-block-image.is-style-twentytwentyone-border,
 .editor-styles-wrapper .wp-block-image.is-style-twentytwentyone-image-frame img { box-shadow: none; padding: 0; background: none; }
+.editor-styles-wrapper .wp-block-group.is-style-lsv-kachel.block-editor-block-list__layout > :first-child,
+.editor-styles-wrapper .wp-block-group.is-style-lsv-kachel > .block-editor-block-list__layout > :first-child {
+	font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a9c6e8;
+}
