@@ -3,7 +3,7 @@ Theme Name:   LSV Flugplatz
 Theme URI:    https://lsv-vilsbiburg.de
 Description:  Eigenständiges Theme für den Luftsportverein Vilsbiburg im Stil von wetter.lsv-vilsbiburg.de: blauer Hintergrund, dunkelblaue Karten, klare Kopfzeile. Kompatibel mit Inhalten, Menüs und Widgets aus Twenty Twenty-One.
 Author:       Luftsportverein Vilsbiburg e. V.
-Version:      1.2.7
+Version:      1.2.8
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -25,6 +25,8 @@ Tags:         blue, dark, one-column, custom-logo, custom-menu, editor-style, wi
 	--text-leise: #b6c7da;
 	--titel: #d3e3f4;
 	--akzent: #8fb3dc;
+	--akzent-hell: #a9c6e8;
+	--kante: rgba(255, 255, 255, .10);
 	--gut: #2e8b57;
 	--warn: #c0392b;
 	--linie: rgba(255, 255, 255, .14);
@@ -450,15 +452,24 @@ th { color: var(--text-leise); font-weight: 600; }
 .entry-content .wp-block-group.is-style-lsv-kachel {
 	background: var(--karte);
 	border-radius: var(--radius);
-	border-top: 3px solid var(--akzent);
+	border: 1px solid var(--kante);
 	padding: 12px 14px;
 	box-shadow: var(--schatten);
 	margin-bottom: var(--abstand);
 }
-.is-style-lsv-kachel > * { margin-top: 0; margin-bottom: 2px; }
-.is-style-lsv-kachel > *:first-child { font-size: .85rem; color: var(--text-leise); }
-.is-style-lsv-kachel > *:last-child { margin-bottom: 0; }
-.is-style-lsv-kachel > *:nth-child(n+3) { font-size: .85rem; color: var(--text-leise); }
+/* Zeilen der Kachel: direkt im Block oder im inneren Container,
+   den WordPress bei klassischen Themes um den Inhalt einer Gruppe legt. */
+.is-style-lsv-kachel > :not(.wp-block-group__inner-container),
+.is-style-lsv-kachel > .wp-block-group__inner-container > * { margin-top: 0; margin-bottom: 2px; }
+.is-style-lsv-kachel > :first-child:not(.wp-block-group__inner-container),
+.is-style-lsv-kachel > .wp-block-group__inner-container > :first-child {
+	font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+	color: var(--akzent-hell); margin-bottom: 4px;
+}
+.is-style-lsv-kachel > :last-child:not(.wp-block-group__inner-container),
+.is-style-lsv-kachel > .wp-block-group__inner-container > :last-child { margin-bottom: 0; }
+.is-style-lsv-kachel > :nth-child(n+3):not(.wp-block-group__inner-container),
+.is-style-lsv-kachel > .wp-block-group__inner-container > :nth-child(n+3) { font-size: .85rem; color: var(--text-leise); }
 .is-style-lsv-kachel h2, .is-style-lsv-kachel h3, .is-style-lsv-kachel strong {
 	font-size: 1.6rem; font-weight: 600; color: var(--text); line-height: 1.2;
 }
@@ -807,12 +818,12 @@ label { color: var(--text-leise); font-size: .95rem; }
 .lsv-wetter-kachel {
 	background: var(--karte);
 	border-radius: var(--radius);
-	border-top: 3px solid var(--akzent);
+	border: 1px solid var(--kante);
 	padding: 12px 14px;
 	box-shadow: var(--schatten);
 	min-width: 0;
 }
-.lsv-wetter-kachel .k-name { font-size: .85rem; color: var(--text-leise); }
+.lsv-wetter-kachel .k-name { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--akzent-hell); margin-bottom: 4px; }
 .lsv-wetter-kachel .k-wert {
 	font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--text);
 	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
