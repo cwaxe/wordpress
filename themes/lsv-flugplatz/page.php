@@ -13,6 +13,7 @@ while ( have_posts() ) :
 	<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 		<?php if ( ! is_front_page() ) : ?>
 			<header class="seiten-kopf">
+				<?php lsv_brotkrumen(); ?>
 				<?php the_title( '<h1 class="seiten-titel">', '</h1>' ); ?>
 			</header>
 		<?php endif; ?>

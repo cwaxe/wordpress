@@ -38,6 +38,12 @@ schadet aber nicht und dient als Rückfallebene.
   weitere Absätze = Zusatzinfo (klein).
 * Farbpalette mit den LSV-Farben.
 
+== Brotkrumen ==
+
+Über dem Seitentitel steht der Pfad zur Seite, z. B.
+"Startseite › Über den Verein › Die Vorstandschaft". Er folgt dem Hauptmenü
+(Design → Menüs); Menüpunkte ohne Ziel erscheinen als Text ohne Link.
+
 == Schwerpunktrechner ==
 
 [schwerpunkt] kommt jetzt aus dem Plugin WX Schwerpunkt (Einstellungen → Schwerpunkt).

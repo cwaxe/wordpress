@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LSV_VERSION', '1.2.6' );
+define( 'LSV_VERSION', '1.2.7' );
 
 // Wetter-Block: nur laden, wenn das Plugin "LSV Wetter am Platz" nicht aktiv ist.
 if ( ! defined( 'LSVW_VERSION' ) ) {
@@ -307,6 +307,110 @@ function lsv_pagination() {
 			'next_text' => 'Ältere →',
 		)
 	);
+}
+
+/* -------------------------------------------------------------------------
+ * Brotkrumen-Navigation über dem Seitentitel
+ * Der Pfad folgt dem Hauptmenü (z. B. Startseite › Über den Verein › Die Vorstandschaft).
+ * Steht eine Seite nicht im Menü, gilt die Seitenhierarchie, bei Beiträgen die Beitragsseite.
+ * ---------------------------------------------------------------------- */
+
+/** Adresse eines Menüpunkts, leer bei Menüpunkten ohne Ziel (nur Beschriftung) */
+function lsv_brotkrumen_url( $item ) {
+	$url = trim( (string) $item->url );
+	return ( '' === $url || '#' === $url ) ? '' : $url;
+}
+
+/**
+ * Übergeordnete Menüpunkte eines Objekts im Hauptmenü.
+ *
+ * @return array Liste aus array( Titel, Adresse ), oberster Punkt zuerst.
+ */
+function lsv_brotkrumen_menue( $object_id, $object ) {
+	$orte = get_nav_menu_locations();
+	if ( empty( $orte['primary'] ) ) {
+		return array();
+	}
+	$items = wp_get_nav_menu_items( $orte['primary'] );
+	if ( ! $items ) {
+		return array();
+	}
+
+	$nach_id = array();
+	$treffer = null;
+	foreach ( $items as $item ) {
+		$nach_id[ (int) $item->ID ] = $item;
+		if ( ! $treffer && (int) $item->object_id === (int) $object_id && $item->object === $object ) {
+			$treffer = $item;
+		}
+	}
+	if ( ! $treffer ) {
+		return array();
+	}
+
+	$start  = untrailingslashit( home_url( '/' ) );
+	$pfad   = array();
+	$item   = $treffer;
+	$schutz = 0;
+	while ( $item->menu_item_parent && isset( $nach_id[ (int) $item->menu_item_parent ] ) && $schutz++ < 10 ) {
+		$item = $nach_id[ (int) $item->menu_item_parent ];
+		$url  = lsv_brotkrumen_url( $item );
+		if ( $url && untrailingslashit( $url ) === $start ) {
+			continue; // Startseite steht ohnehin vorne.
+		}
+		array_unshift( $pfad, array( wp_strip_all_tags( $item->title ), $url ) );
+	}
+	return $pfad;
+}
+
+/** Brotkrumen ausgeben (nicht auf der Startseite) */
+function lsv_brotkrumen() {
+	if ( is_front_page() ) {
+		return;
+	}
+
+	$krumen  = array( array( 'Startseite', home_url( '/' ) ) );
+	$pfad    = array();
+	$aktuell = '';
+	$blog    = (int) get_option( 'page_for_posts' );
+
+	if ( is_singular() ) {
+		$post    = get_queried_object();
+		$aktuell = single_post_title( '', false );
+		$pfad    = lsv_brotkrumen_menue( $post->ID, $post->post_type );
+		if ( ! $pfad && 'page' === $post->post_type ) {
+			foreach ( array_reverse( get_post_ancestors( $post ) ) as $id ) {
+				$pfad[] = array( get_the_title( $id ), get_permalink( $id ) );
+			}
+		} elseif ( ! $pfad && 'post' === $post->post_type && $blog ) {
+			$pfad   = lsv_brotkrumen_menue( $blog, 'page' );
+			$pfad[] = array( get_the_title( $blog ), get_permalink( $blog ) );
+		}
+	} elseif ( is_home() ) {
+		$aktuell = $blog ? get_the_title( $blog ) : 'Beiträge';
+		$pfad    = $blog ? lsv_brotkrumen_menue( $blog, 'page' ) : array();
+	} elseif ( is_search() ) {
+		$aktuell = 'Suche';
+	} elseif ( is_archive() ) {
+		$aktuell = wp_strip_all_tags( get_the_archive_title() );
+	} elseif ( is_404() ) {
+		$aktuell = 'Seite nicht gefunden';
+	} else {
+		return;
+	}
+
+	echo '<nav class="brotkrumen" aria-label="Brotkrumen"><ol>';
+	foreach ( array_merge( $krumen, $pfad ) as $k ) {
+		echo '<li>';
+		if ( $k[1] ) {
+			echo '<a href="' . esc_url( $k[1] ) . '">' . esc_html( $k[0] ) . '</a>';
+		} else {
+			echo '<span>' . esc_html( $k[0] ) . '</span>';
+		}
+		echo '</li>';
+	}
+	echo '<li><span aria-current="page">' . esc_html( $aktuell ) . '</span></li>';
+	echo '</ol></nav>';
 }
 
 /** Pfeil-Symbol für Untermenüs (wird vom JS genutzt) */

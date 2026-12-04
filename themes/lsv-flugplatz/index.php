@@ -10,15 +10,18 @@ get_header();
 
 <?php if ( is_home() && ! is_front_page() ) : ?>
 	<header class="seiten-kopf">
+		<?php lsv_brotkrumen(); ?>
 		<h1 class="seiten-titel"><?php single_post_title(); ?></h1>
 	</header>
 <?php elseif ( is_archive() ) : ?>
 	<header class="seiten-kopf">
+		<?php lsv_brotkrumen(); ?>
 		<?php the_archive_title( '<h1 class="seiten-titel">', '</h1>' ); ?>
 		<?php the_archive_description( '<div class="seiten-beschreibung">', '</div>' ); ?>
 	</header>
 <?php elseif ( is_search() ) : ?>
 	<header class="seiten-kopf">
+		<?php lsv_brotkrumen(); ?>
 		<h1 class="seiten-titel">Suche: „<?php echo esc_html( get_search_query() ); ?>“</h1>
 		<?php get_search_form(); ?>
 	</header>
