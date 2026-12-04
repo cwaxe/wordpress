@@ -54,6 +54,10 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 - Datum der Wägung wird unter dem Rechner angezeigt, optionale Prüfung des nutzbaren Tankinhalts.
 - Automatische Updates aus den Releases auf GitHub.
 
+## lsv-flugplatz 1.2.9
+
+- Kachel-Bezeichnungen mit etwas weniger Buchstabenabstand und Silbentrennung, damit lange Wörter wie „Reisegeschwindigkeit“ nicht mitten im Wort umbrechen.
+
 ## lsv-flugplatz 1.2.8
 
 - Kacheln ohne hellblauen Streifen oben: feine Kante statt Streifen, die Bezeichnung steht klein in Versalien und hellblau über dem Wert. Gilt für den Stil „LSV Kachel“, die Wetterkacheln und die Vorschau im Block-Editor.
@@ -103,6 +107,10 @@ Der Abschnitt wird beim Release als Beschreibung übernommen.
 
 - Erste Version: Wartungsmodus mit Wartungsseite (HTTP 503), einstellbarer Berechtigung, optionalem Enddatum, Schnell-Umschalter in der Admin-Leiste sowie anpassbarer Überschrift, Nachricht und Farben.
 - Automatische Updates aus den Releases auf GitHub.
+
+## lsv-wetter 1.2.3
+
+- Bezeichnungen der Wetterkacheln mit etwas weniger Buchstabenabstand und Silbentrennung.
 
 ## lsv-wetter 1.2.2
 
