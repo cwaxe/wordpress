@@ -49,7 +49,7 @@
 .lsv-wetter-fehler p { margin: 0 0 6px; }
 .lsv-wetter-fehler p:last-child { margin: 0; }
 .lsv-wetter-fehler a { color: var(--lsvw-titel); }
-.lsv-wetter-kachel .k-name { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lsvw-label); margin-bottom: 4px; }
+.lsv-wetter-kachel .k-name { font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; -webkit-hyphens: auto; hyphens: auto; color: var(--lsvw-label); margin-bottom: 4px; }
 .lsv-wetter-kachel .k-wert {
 	font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--lsvw-text);
 	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
