@@ -42,6 +42,25 @@
 		} );
 	} );
 
+	// Tipp auf die Beschriftung eines Menüpunkts mit Unterpunkten:
+	// Ohne eigenes Ziel klappt sie das Untermenü auf und zu. Mit Ziel öffnet
+	// sie auf dem Handy beim ersten Tipp das Untermenü, beim zweiten die Seite.
+	nav.querySelectorAll( '.menu-item-has-children > a' ).forEach( function ( a ) {
+		var b = a.parentNode.querySelector( ':scope > .lsv-sub-toggle' );
+		if ( ! b ) {
+			return;
+		}
+		var ziel = a.getAttribute( 'href' );
+		var ohneZiel = ! ziel || ziel === '#';
+		a.addEventListener( 'click', function ( e ) {
+			var mobil = window.matchMedia( '(max-width: 900px)' ).matches;
+			if ( ohneZiel || ( mobil && b.getAttribute( 'aria-expanded' ) !== 'true' ) ) {
+				e.preventDefault();
+				b.click();
+			}
+		} );
+	} );
+
 	// Klick außerhalb schließt Untermenüs
 	document.addEventListener( 'click', function ( e ) {
 		if ( ! nav.contains( e.target ) ) {
