@@ -8,6 +8,8 @@
 	--lsvw-leise: var(--text-leise, #b6c7da);
 	--lsvw-titel: var(--titel, #d3e3f4);
 	--lsvw-akzent: var(--akzent, #8fb3dc);
+	--lsvw-label: var(--akzent-hell, #a9c6e8);
+	--lsvw-kante: var(--kante, rgba(255, 255, 255, .10));
 	--lsvw-radius: var(--radius, 4px);
 	--lsvw-abstand: var(--abstand, 14px);
 	--lsvw-schatten: var(--schatten, 0 2px 8px rgba(0, 0, 0, .18));
@@ -39,7 +41,7 @@
 	background: var(--lsvw-karte);
 	color: var(--lsvw-text);
 	border-radius: var(--lsvw-radius);
-	border-top: 3px solid var(--lsvw-akzent);
+	border: 1px solid var(--lsvw-kante);
 	padding: 12px 14px;
 	box-shadow: var(--lsvw-schatten);
 	min-width: 0;
@@ -47,7 +49,7 @@
 .lsv-wetter-fehler p { margin: 0 0 6px; }
 .lsv-wetter-fehler p:last-child { margin: 0; }
 .lsv-wetter-fehler a { color: var(--lsvw-titel); }
-.lsv-wetter-kachel .k-name { font-size: .85rem; color: var(--lsvw-leise); }
+.lsv-wetter-kachel .k-name { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lsvw-label); margin-bottom: 4px; }
 .lsv-wetter-kachel .k-wert {
 	font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--lsvw-text);
 	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
